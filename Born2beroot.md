@@ -1,7 +1,4 @@
-# Born2beroot
 A system administration project to setup a server 
-
-Some knowledge requirements:
 
 ### ----- OVERVIEW -----
 * How does a **virtual machine** works?
