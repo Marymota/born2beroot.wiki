@@ -1,5 +1,3 @@
-A system administration project to setup a server 
-
 ### ----- OVERVIEW -----
 * How does a **virtual machine** works?
 * Virtual machines purpose
