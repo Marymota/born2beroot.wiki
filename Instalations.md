@@ -84,27 +84,32 @@ Install GRUB boot loader
 
 ### Users management
 #### Add and remove users 
-`$ sudo adduser <user>`        'adduser' creates a new its own group and home directory    
-`$ sudo userdel --remove <user>`  remove user   
-`$ getent passwd <user>`          confirm newuser was created and   
-
+``` Bash
+$ sudo adduser <user>           #'adduser' creates a new its own group and home directory    
+$ sudo userdel --remove <user>  # remove user   
+$ getent passwd <user>          # confirm newuser was created and   
+```
 #### Change passwords
-`$ passwd`                        change password for current user     
-`$ sudo passwd <user>`            change password for other user    
-`$ sudo chage -l <user>`          confirm password rules    
-
+``` Bash
+$ passwd                        # change password for current user     
+$ sudo passwd <user>            # change password for other user    
+$ sudo chage -l <user>          # confirm password rules    
+```
 ### Groups management
 #### Create group
-`$sudo groupadd <group>`             Create a new group
+`$sudo groupadd <group>`           # Create a new group
 #### Assign users to groups
-`$ sudo usermod -aG <group> <user>`  Assign user to a group
-`$ sudo adduser <username> user42`
-`$ getent group <group>`             confirm user is in the specified group
-`$ groups <user>`                    confirm all groups a user is part of
-
-$ groupdel mygroup                   Delete group
-$ getent group | grep mygroup        Confirm deletion
-
+``` Bash
+$ sudo usermod -aG <group> <user>  # Assign user to a group
+$ sudo adduser <username> user42
+$ getent group <group>             # confirm user is in the specified group
+$ groups <user>                    # confirm all groups a user is part of
+```                                
+#### Delete groups
+``` Bash
+$ groupdel mygroup                 # Delete group
+$ getent group | grep mygroup      # Confirm deletion
+```
 
 
 
@@ -127,19 +132,18 @@ Confirm deletion
 ***
 
 # UFW
+``` Bash
+$ sudo apt install ufw                  # confirm installation
+$ dpkg -l | grep ufw                    # confirm installation                     
+$ sudo ufw allow ssh                    # Rule for allowing ports         
+$ sudo ufw allow <port>                 # List active rules        
+$ sudo ufw status                                 
+$ sudo ufw enable                       # enable ufw           
+$ sudo systemctl enable ufw             # If ssh is not active at boot run           
+$ sudo ufw delete <allow/deny> <port>   # Delete previous rules           
+$ sudo systemctl status                  # Confirm that ssh is running         
+```
 
-```$  sudo apt install ufw```                 allow ssh          
-`$  dpkg -l | grep ufw`                   confirm installation                     
-`$  sudo ufw allow ssh`                   Rule for allowing ports         
-`$  sudo ufw allow <port>`                List active rules        
-`$  sudo ufw status`                                 
-`$  sudo ufw enable`                      enable ufw           
-`$  sudo systemctl enable ufw`            If ssh is not active at boot run           
-`$  sudo ufw delete <allow/deny> <port>`  Delete previous rules           
-`$ sudo systemctl status`                 confirm that ssh is running         
-
-
-***
 
 
 
